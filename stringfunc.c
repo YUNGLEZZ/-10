@@ -56,3 +56,50 @@ void block2(void)
     }
     wprintf(L"%d\n", sum);
 }
+
+void block3(void) {
+    wchar_t words[200][50] = {0}, word[50] = {0};
+    int k = 0, ind = 0;
+    wint_t c;
+    while((c = getwchar()) != WEOF) {
+        if((c >= L'А') && (c <= L'я') || c == L'Ё' || c == L'ё') {
+            word[k] = c;
+            k++;
+        } else if((c == L'\n') || (c == L'\t') || (c == L' ')) {
+            if(k > 0) {
+                word[k] = L'\0';
+                for(int i = 0; i <= k; i++) {
+                    words[ind][i] = word[i];
+                }
+                ind++;
+                k = 0;
+            }
+        }
+    }
+    if(k > 0) {
+        word[k] = L'\0';
+        for(int i = 0; i <= k; i++) {
+            words[ind][i] = word[i];
+        }
+        ind++;
+        k = 0;
+    }
+}
+int compare(wchar_t word1[], wchar_t word2[]) {
+    int i = 0;
+    while(word1[i] != L'\0' && word2[i] != '\0') {
+        if(word1[i] > word2[i]) {
+            return 1;
+        } else if(word1[i] < word2[i]) {
+            return -1;
+        } else if(word1[i] == word2[i]) {
+            i++;
+        }
+    }
+    if(word1[i] == L'\0' && word2[i] != L'\0') { 
+        return -1;
+    } else if(word1[i] != L'\0' && word2[i] == L'\0') {
+        return 1;
+    }
+    return 0;
+}
