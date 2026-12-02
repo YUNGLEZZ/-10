@@ -61,6 +61,7 @@ void block3(void) {
     wchar_t words[200][50] = {0}, word[50] = {0};
     int k = 0, ind = 0;
     wint_t c;
+    wchar_t temp[50];
     while((c = getwchar()) != WEOF) {
         if((c >= L'А') && (c <= L'я') || c == L'Ё' || c == L'ё') {
             word[k] = c;
@@ -83,6 +84,25 @@ void block3(void) {
         }
         ind++;
         k = 0;
+    }
+    for(int i = 0; i < ind; i++) {
+        for(int j = 0; j < ind - i - 1; j++) {
+            if(compare(words[j], words[j+1]) > 0) {
+                for(int c = 0; c < 50; c++) {
+                    temp[c] = words[j][c];
+                }
+                for(int c = 0; c < 50; c++) {
+                    words[j][c] = words[j+1][c];
+                }
+                for(int c = 0; c < 50; c++) {
+                    words[j+1][c] = temp[c];
+                }
+            }
+        }
+    }
+    for(int j = 0; j < ind; j++) {
+        wprintf(L"%ls", words[j]);
+        wprintf(L"\n");
     }
 }
 int compare(wchar_t word1[], wchar_t word2[]) {
