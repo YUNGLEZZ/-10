@@ -1,5 +1,12 @@
 #include <stdio.h>
 #include "stringfunc.h"
+int same(char *a, char *b) {
+    while(*a != '\0' && *a == *b) {
+        a++;
+        b++;
+    }
+    return *a == *b;
+}
 void block1(wint_t arr[])
 {
     for (int k = 0; k < 65536; k++)
@@ -143,6 +150,16 @@ void block4(void) {
                 index++;
                 k = 0;
             }
+        } else {
+            if(in_word == 1) {
+                in_word = 0;
+                word[k] = L'\0';
+                for(int i = 0; i <= k; i++) {
+                    words[index][i] = word[i];
+                } 
+                index++;
+                k = 0;
+            }
         }
     }
     if(k > 0) {
@@ -152,5 +169,18 @@ void block4(void) {
             }
             index++; 
             k = 0;
-        } 
+    }
+    int n = 0, half = 0;
+    wchar_t slovo[50] = {0};
+    for(int i = 0; i < index; i++) {
+        n = 0;
+        while(words[i][n] != L'\0') {
+            slovo[n] = words[i][n];
+            n++;
+        }
+        slovo[n] = L'\0';
+        half = (1 + n) / 2;
+        slovo[half] = L'\0';
+        wprintf(L"%ls\n", slovo);
+    }
 }
