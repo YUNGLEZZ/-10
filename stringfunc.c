@@ -123,3 +123,34 @@ int compare(wchar_t word1[], wchar_t word2[]) {
     }
     return 0;
 }
+
+void block4(void) {
+    wchar_t words[200][50] = {0}, word[50] = {0};
+    int index = 0, k = 0, in_word = 0;
+    wint_t d;
+    while((d = getwchar()) != WEOF) {
+        if((d >= L'А') && (d <= L'я') || d == L'Ё' || d == L'ё') {
+            in_word = 1; 
+            word[k] = d;                
+            k++;
+        } else if((d == L'\n') || (d == L'\t') || (d == L' ')) {
+            if(in_word == 1) {
+                in_word = 0;
+                word[k] = L'\0';
+                for(int i = 0; i <= k; i++) {
+                    words[index][i] = word[i]; 
+                }
+                index++;
+                k = 0;
+            }
+        }
+    }
+    if(k > 0) {
+            word[k] = L'\0';
+            for(int i = 0; i <= k; i++) {
+                words[index][i] = word[i];  
+            }
+            index++; 
+            k = 0;
+        } 
+}
